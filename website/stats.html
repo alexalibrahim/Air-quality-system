@@ -86,7 +86,7 @@
     init_map(ctx_10,"pm 10",labels,pm_25_values)
   }
   function init_map(chart, name, labels,data_points){
-        var mychart = new Chart(chart,{
+        new Chart(chart,{
       "type":"line",
       "data":{
       "labels":labels,
@@ -152,11 +152,11 @@
             var pm_25 = []
             var labels = []
             console
-            for (var i = 0; i < obj.length; i++) {
+            for (var item of obj) {
 
-              var time = obj[i].currenttime
-              var pm_10_value = obj[i].pm10
-              var pm_25_value = obj[i].pm25
+              var time = item.currenttime
+              var pm_10_value = item.pm10
+              var pm_25_value = item.pm25
               pm_10.push(pm_10_value)
               pm_25.push(pm_25_value)
               

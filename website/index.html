@@ -69,7 +69,7 @@
     }
   }
   function createMap(){
-    var valcenter = ol.proj.transform([4.38850,45.43660], 'EPSG:4326', 'EPSG:3857');
+    var valcenter = ol.proj.transform([4.3885,45.4366], 'EPSG:4326', 'EPSG:3857');
     var valextent = ol.extent.applyTransform([4.30108, 45.49327, 4.54775, 45.38542], ol.proj.getTransform("EPSG:4326", "EPSG:3857"));
 
     fondCarte = new ol.layer.Tile({
