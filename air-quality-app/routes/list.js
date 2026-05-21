@@ -10,11 +10,11 @@ router.get('/', function(req, res, next) {
   const request = async () => {
     const response = await fetch('https://territoire.emse.fr/applications/air-quality-control/station-info');
     const json = await response.json();
-    for (var i = 0; i < json.length; i++){
-      const response_sensor = await fetch('https://territoire.emse.fr/applications/air-quality-control/sensor-value?id='+json[i].station_id+'&last=1');
+    for (const item of json){
+      const response_sensor = await fetch('https://territoire.emse.fr/applications/air-quality-control/sensor-value?id='+item.station_id+'&last=1');
       const json_sensor = await response_sensor.json();
-      for (var j = 0; j < json_sensor.length; j++){
-        stations.push(new Station(json_sensor[j].station_id,json_sensor[j].geom,json_sensor[j].pm10,json_sensor[j].pm25,json_sensor[j].currenttime))
+      for (const sensor of json_sensor){
+        stations.push(new Station(sensor.station_id,sensor.geom,sensor.pm10,sensor.pm25,sensor.currenttime))
       }
     }
     var data = { stations: stations}
@@ -24,13 +24,11 @@ router.get('/', function(req, res, next) {
 
 });
 
-class Station {
-  constructor(id,position,pm10,pm25,timestamp){
-    this.id = id
-    this.position = position
-    this.pm10 = pm10
-    this.pm25 = pm25
-    this.timestamp = timestamp
-  }
+function Station(id,position,pm10,pm25,timestamp){
+  this.id = id
+  this.position = position
+  this.pm10 = pm10
+  this.pm25 = pm25
+  this.timestamp = timestamp
 }
 module.exports = router;
