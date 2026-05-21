@@ -75,10 +75,10 @@
       console.log(response);
 
       console.log(arrayOfStations.length);
-      for (var i = 0; i < arrayOfStations.length; i++){
+      for (var station of arrayOfStations){
           var opt = document.createElement('option');
-          opt.value = arrayOfStations[i].station_id;
-          opt.innerHTML = arrayOfStations[i].station_id;
+          opt.value = station.station_id;
+          opt.innerHTML = station.station_id;
           select.appendChild(opt);
       }
     }
