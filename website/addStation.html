@@ -96,9 +96,9 @@
   } else {
   // Handle key press
       var key = theEvent.keyCode || theEvent.which;
-      key = String.fromCharCode(key);
+      key = String.fromCodePoint(key);
   }
-  var regex = /[0-9]|\./;
+  var regex = /\d|\./;
   if( !regex.test(key) ) {
     theEvent.returnValue = false;
     if(theEvent.preventDefault) theEvent.preventDefault();
@@ -132,11 +132,11 @@ function selectStationListener()
       stationLatitudeEdit.value = "";
       stationLongtitudeEdit.value = "";
   }
-  for (var i = 0; i < arrayOfStations.length; i++) {
+  for (var station of arrayOfStations) {
     
-    if(arrayOfStations[i].station_id==selectedStation)
+    if(station.station_id==selectedStation)
     {
-      var string=arrayOfStations[i].geom;
+      var string=station.geom;
       var numbers = string.substring(
         string.lastIndexOf("(") + 1, 
         string.lastIndexOf(")")
@@ -150,10 +150,8 @@ function selectStationListener()
 }
 function editStation()
 {
-  var selectedStation = document.getElementById("selectStations").value;
   var stationLatitudeEdit = document.getElementById('stationLatitudeEdit');
   var stationLongtitudeEdit = document.getElementById('stationLongtitudeEdit');
-  var newLatitude=stationLatitudeEdit.value;
   var newLongtitude=stationLongtitudeEdit.value;
 
  
