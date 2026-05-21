@@ -17,19 +17,19 @@
       <!-- À personnaliser -->
       <div id="titleHeader"> Titre de la page </div>
       <div id="descriptionHeader">
-	<div id="place">Saint-Étienne</div>
+    <div id="place">Saint-Étienne</div>
       </div>
     </div>
     
     <div class="maincontent">
       <div id="menu">
-	<ul>
-	  <li onclick="clickonitem1()">item 1</li>
-	  <li onclick="clickonitem2()">item 2</li>
-	  <li onclick="clickonitem3()">item 3</li>
-	  <li onclick="clickonitem4()">item 4</li>
-	  <li onclick="clickonitem5()">item 5</li>
-	</ul>
+    <ul>
+      <li onclick="clickonitem1()">item 1</li>
+      <li onclick="clickonitem2()">item 2</li>
+      <li onclick="clickonitem3()">item 3</li>
+      <li onclick="clickonitem4()">item 4</li>
+      <li onclick="clickonitem5()">item 5</li>
+    </ul>
       </div>
 
       <div id="map"></div>
@@ -101,7 +101,7 @@
     }
 
     function createMap(){
-      var valcenter = ol.proj.transform([4.38850,45.43660], 'EPSG:4326', 'EPSG:3857');
+      var valcenter = ol.proj.transform([4.3885,45.4366], 'EPSG:4326', 'EPSG:3857');
       var valextent = ol.extent.applyTransform([4.30108, 45.49327, 4.54775, 45.38542], ol.proj.getTransform("EPSG:4326", "EPSG:3857"));
     
       fondCarte = new ol.layer.Tile({
@@ -109,22 +109,22 @@
         {
           /* À modifier avec votre token : pk.eyJ1IjoiZmFiaWVuLWVtc2UiLCJhIjoiY2l6anYyMXpjMDA0cjJ3dGZ0Z3NrdDUxNCJ9.37SAR2gk4Hur4a8ZTkbRSw */
           url: 'https://api.mapbox.com/styles/v1/mapbox/dark-v9/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1IjoiZmFiaWVuLWVtc2UiLCJhIjoiY2l6anYyMXpjMDA0cjJ3dGZ0Z3NrdDUxNCJ9.37SAR2gk4Hur4a8ZTkbRSw' 
-	})
+    })
       });
 
       carte = new ol.Map({
-	target: 'map',
-	renderer: 'canvas',		
-	view: new ol.View({
-	    projection: 'EPSG:3857',
-	    center: valcenter,
-	    zoom: 14,
-	    minZoom: 10,
-	    maxZoom: 18,
-	    extent: valextent	    
-	}),
-	controls: ol.control.defaults().extend([
-	    new ol.control.Zoom(),
+    target: 'map',
+    renderer: 'canvas',     
+    view: new ol.View({
+        projection: 'EPSG:3857',
+        center: valcenter,
+        zoom: 14,
+        minZoom: 10,
+        maxZoom: 18,
+        extent: valextent       
+    }),
+    controls: ol.control.defaults().extend([
+        new ol.control.Zoom(),
             new ol.control.OverviewMap(),
             new ol.control.ScaleLine()
         ])
@@ -166,18 +166,18 @@
        layer2 = new ol.layer.Vector({
          source: rsu_source_wfs,
          style: [new ol.style.Style({
-     	  image: new ol.style.RegularShape({
-     	    fill: new ol.style.Fill({		
-     	      color: 'rgba(220,20,60,0.4)'
-     	    }),
-     	    stroke: new ol.style.Stroke({
-     	      color: 'rgba(220,20,60,0.8)',
-     	      width: 2
-     	    }),
-     	    points: 3,
-     	    radius: 10,
-     	    rotation: Math.PI / 4,
-     	    angle: 0
+          image: new ol.style.RegularShape({
+            fill: new ol.style.Fill({       
+              color: 'rgba(220,20,60,0.4)'
+            }),
+            stroke: new ol.style.Stroke({
+              color: 'rgba(220,20,60,0.8)',
+              width: 2
+            }),
+            points: 3,
+            radius: 10,
+            rotation: Math.PI / 4,
+            angle: 0
            })
          })],
          visible: false
@@ -198,7 +198,7 @@
           document.getElementById('status').innerHTML = '<b>Entity information</b> <br />';
           var viewResolution = /** @type {number} */ (carte.getView().getResolution());
           var url = layer1.getSource().getGetFeatureInfoUrl(evt.coordinate, viewResolution, 'EPSG:3857',{'INFO_FORMAT': 'text/html'});
-	  if (url) {
+      if (url) {
             document.getElementById('status').innerHTML +=
               '<iframe class="iframeborder" seamless height="125" width="235" src="' + url + '"></iframe>';
           }
@@ -214,18 +214,18 @@
          },
          condition: ol.events.condition.click,
          style: [new ol.style.Style({
-     	    image: new ol.style.RegularShape({
-     		fill: new ol.style.Fill({		
-     		    color: 'rgba(20,255,20,0.4)'
-     		}),
-     		stroke: new ol.style.Stroke({
-     		    color: 'rgba(220,20,60,0.8)',
-     		    width: 2
-     		}),
-     		points: 3,
-     		radius: 10,
-     		rotation: Math.PI / 4,
-     		angle: 0
+            image: new ol.style.RegularShape({
+            fill: new ol.style.Fill({       
+                color: 'rgba(20,255,20,0.4)'
+            }),
+            stroke: new ol.style.Stroke({
+                color: 'rgba(220,20,60,0.8)',
+                width: 2
+            }),
+            points: 3,
+            radius: 10,
+            rotation: Math.PI / 4,
+            angle: 0
              })
          })]
        });
@@ -233,13 +233,13 @@
        selectSingleClick.on('select', function(e) {
          var tabfeatures = e.target.getFeatures();
          var texthtml = '<b>Entity information</b><h4>Station information WFS</h4><p>';
-     	tabfeatures.forEach(function(f){	
-     	texthtml+='ID: ' + f.get('station_id') + ' - ';
-     	texthtml+='Temperature: ' + f.get('temperature') + '<br />';
-     	texthtml+='Pressure: ' + f.get('pressure') + '<br />';
-     	texthtml+='Time: ' + f.get('currenttime') + '<br />'; 
-     	});
-     	texthtml += '</p>';
+        tabfeatures.forEach(function(f){    
+        texthtml+='ID: ' + f.get('station_id') + ' - ';
+        texthtml+='Temperature: ' + f.get('temperature') + '<br />';
+        texthtml+='Pressure: ' + f.get('pressure') + '<br />';
+        texthtml+='Time: ' + f.get('currenttime') + '<br />'; 
+        });
+        texthtml += '</p>';
          $('#status').html(texthtml); 
        });
        carte.addInteraction(selectSingleClick);
