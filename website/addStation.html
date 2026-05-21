@@ -89,13 +89,14 @@
 
   function validate(evt) {
   var theEvent = evt || window.event;
+  var key;
 
   // Handle paste
   if (theEvent.type === 'paste') {
       key = event.clipboardData.getData('text/plain');
   } else {
   // Handle key press
-      var key = theEvent.keyCode || theEvent.which;
+      key = theEvent.keyCode || theEvent.which;
       key = String.fromCharCode(key);
   }
   var regex = /[0-9]|\./;
@@ -116,7 +117,6 @@ function addStation()
       alert("Done");
     }
   };
-  // console.log('{"data":{"station_id":"'+newId+'","latitude":'+ newLatitude+',"longitude":'+ newLongtitude+'}}');
   xhttp.open("POST", "https://territoire.emse.fr/applications/air-quality-control/station-info", true);
   xhttp.setRequestHeader("Content-type", "application/json;charset=UTF-8");
   xhttp.send('{"data":{"station_id":"'+newId+'","latitude":'+ newLatitude+',"longitude":'+ newLongtitude+'}}');
@@ -150,7 +150,6 @@ function selectStationListener()
 }
 function editStation()
 {
-  var selectedStation = document.getElementById("selectStations").value;
   var stationLatitudeEdit = document.getElementById('stationLatitudeEdit');
   var stationLongtitudeEdit = document.getElementById('stationLongtitudeEdit');
   var newLatitude=stationLatitudeEdit.value;
